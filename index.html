@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DesiFlow AI - Indian Short Video Generator (Google Flow Powered)</title>
+  <meta name="description" content="Generate 30-40s viral short form video scripts, Google Flow Veo prompts, voiceovers, and videos for Indian travel & lifestyle creators.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+  <!-- App Container -->
+  <div id="app" class="app-layout">
+    
+    <!-- Navigation Sidebar / Header -->
+    <header class="top-nav">
+      <div class="nav-brand">
+        <div class="brand-logo">
+          <i data-lucide="video" class="brand-icon"></i>
+        </div>
+        <div class="brand-info">
+          <span class="brand-title">DesiFlow <span class="badge-ai">AI VEO 3.1</span></span>
+          <span class="brand-subtitle">Viral Travel Shorts Generator • Indian Market</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="trend-radar">
+          <i data-lucide="compass"></i>
+          <span>1. Travel Concepts</span>
+        </button>
+        <button class="tab-btn" data-tab="script-studio">
+          <i data-lucide="sparkles"></i>
+          <span>2. 30s Script Engine</span>
+        </button>
+        <button class="tab-btn" data-tab="google-flow">
+          <i data-lucide="clapperboard"></i>
+          <span>3. Google Flow Prompts</span>
+        </button>
+        <button class="tab-btn" data-tab="video-studio">
+          <i data-lucide="play-circle"></i>
+          <span>4. Live 9:16 Render Studio</span>
+        </button>
+        <button class="tab-btn" data-tab="metadata-pack">
+          <i data-lucide="share-2"></i>
+          <span>5. Viral Meta Pack</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-secondary" id="btn-api-settings">
+          <i data-lucide="key"></i>
+          <span>Google Flow API</span>
+        </button>
+        <button class="btn-primary" id="btn-quick-generate">
+          <i data-lucide="zap"></i>
+          <span>Auto-Generate 30s Video</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+
+      <!-- TAB 1: VIRAL TRAVEL CONCEPT RADAR -->
+      <section id="tab-trend-radar" class="tab-content active">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Indian Viral Travel Concept Radar</h1>
+            <p class="section-desc">AI-powered viral hooks tailored for a <strong>young bubbly Indian solo female traveler</strong> making friends across India.</p>
+          </div>
+          <button class="btn-secondary" id="btn-refresh-trends">
+            <i data-lucide="refresh-cw"></i>
+            <span>Refresh Trends</span>
+          </button>
+        </div>
+
+        <div class="channel-persona-banner">
+          <div class="persona-avatar">
+            <i data-lucide="user-check"></i>
+          </div>
+          <div class="persona-details">
+            <div class="persona-tag">Active Creator Persona</div>
+            <h3>Ananya • "Bubbly Desi Explorer"</h3>
+            <p>Young, energetic, curvy Indian girl exploring hidden gems, tasting street food, speaking Hinglish, and making spontaneous lifelong friends in every city.</p>
+          </div>
+          <div class="persona-stats">
+            <div class="stat-pill"><span class="stat-label">Retention Rate</span> <span class="stat-val">89.4%</span></div>
+            <div class="stat-pill"><span class="stat-label">Target Audience</span> <span class="stat-val">India (18-34 Gen-Z/Millennials)</span></div>
+          </div>
+        </div>
+
+        <!-- Presets Grid -->
+        <h3 class="subsection-title">🔥 High-Viral Travel Concepts (Select One)</h3>
+        <div class="concept-cards-grid" id="concept-grid">
+          <!-- Dynamically populated via app.js -->
+        </div>
+
+        <!-- Custom Concept Input -->
+        <div class="custom-concept-card">
+          <div class="card-header-icon">
+            <i data-lucide="edit-3"></i>
+            <span>Or Write Custom Destination / Idea</span>
+          </div>
+          <div class="custom-input-group">
+            <input type="text" id="custom-idea-input" placeholder="e.g. Solo girl stays in a 400-year-old Haveli in Jaisalmer and learns folk dance with local women..." />
+            <button class="btn-primary" id="btn-use-custom">
+              <i data-lucide="sparkles"></i>
+              <span>Generate Travel Story Script</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SCRIPT & STORYBOARD ENGINE (30 SECONDS) -->
+      <section id="tab-script-studio" class="tab-content">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">30-Second Hinglish Script Engine</h1>
+            <p class="section-desc">Optimized 4-scene retention loop (Hook, Setup, Viral Connection, Outro CTA).</p>
+          </div>
+          <div class="header-controls">
+            <label class="select-label">Language:</label>
+            <select id="script-lang" class="custom-select">
+              <option value="hinglish" selected>Hinglish (Hindi + English Mix - #1 Viral)</option>
+              <option value="hindi">Pure Hindi (kahani Style)</option>
+              <option value="english">English (Desi Accent)</option>
+            </select>
+            <label class="select-label">Voice Tone:</label>
+            <select id="voice-tone" class="custom-select">
+              <option value="energetic" selected>Bubbly & Energetic Girl</option>
+              <option value="mysterious">Curious & Adventurous</option>
+              <option value="emotional">Heartwarming & Warm</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Script Meta Bar -->
+        <div class="script-meta-bar">
+          <div class="meta-item">
+            <i data-lucide="map-pin"></i>
+            <span id="active-concept-title">Varanasi Ghats at 5 AM - Chai with Sadhus</span>
+          </div>
+          <div class="meta-item">
+            <i data-lucide="clock"></i>
+            <span>Exact Duration: <strong>30.0 Seconds</strong></span>
+          </div>
+          <div class="meta-item">
+            <i data-lucide="flame"></i>
+            <span>Predicted Viral Score: <strong class="text-gold" id="viral-score">96/100</strong></span>
+          </div>
+          <button class="btn-secondary" id="btn-regenerate-script">
+            <i data-lucide="rotate-cw"></i>
+            <span>Re-Generate Script</span>
+          </button>
+        </div>
+
+        <!-- Timeline 4 Scene Cards -->
+        <div class="storyboard-timeline" id="storyboard-timeline">
+          <!-- Dynamically populated via app.js -->
+        </div>
+
+        <div class="studio-bottom-actions">
+          <button class="btn-secondary" id="btn-copy-full-script">
+            <i data-lucide="copy"></i>
+            <span>Copy Full Script</span>
+          </button>
+          <button class="btn-primary" id="btn-proceed-google-flow">
+            <i data-lucide="arrow-right"></i>
+            <span>Proceed to Google Flow Prompts</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 3: GOOGLE FLOW & VEO 3.1 PROMPTS -->
+      <section id="tab-google-flow" class="tab-content">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Google Flow & Veo 3.1 Visual Studio</h1>
+            <p class="section-desc">Cinematic 9:16 vertical visual prompts designed specifically for Google Flow AI filmmaking studio.</p>
+          </div>
+          <div class="header-controls">
+            <button class="btn-secondary" id="btn-export-flow-json">
+              <i data-lucide="download"></i>
+              <span>Export Google Flow JSON</span>
+            </button>
+            <button class="btn-primary" id="btn-copy-flow-all">
+              <i data-lucide="copy-check"></i>
+              <span>Copy All Prompts for Google Flow</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flow-guide-box">
+          <div class="guide-icon"><i data-lucide="info"></i></div>
+          <div class="guide-text">
+            <strong>How to use with Google Flow:</strong> Copy these optimized prompts directly into Google Flow / AI Test Kitchen / Veo 3.1. Each scene includes camera movement, lighting, character consistency hints for Ananya (bubbly curvy Indian girl in vibrant outfit), and 9:16 vertical ratio settings.
+          </div>
+        </div>
+
+        <div class="flow-scenes-list" id="flow-scenes-container">
+          <!-- Dynamically populated via app.js -->
+        </div>
+
+        <div class="studio-bottom-actions">
+          <button class="btn-primary" id="btn-proceed-render">
+            <i data-lucide="video"></i>
+            <span>Launch Live 9:16 Video Player</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 4: LIVE 9:16 RENDER STUDIO & PLAYER -->
+      <section id="tab-video-studio" class="tab-content">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Live 9:16 Vertical Video Studio</h1>
+            <p class="section-desc">Real-time preview with animated Hinglish Hormozi captions, TTS voiceover, background music, and video file export.</p>
+          </div>
+          <div class="header-controls">
+            <button class="btn-secondary" id="btn-toggle-bgm">
+              <i data-lucide="music"></i>
+              <span id="bgm-status-text">BGM: Desi Phonk Lo-Fi</span>
+            </button>
+            <button class="btn-success" id="btn-render-video-file">
+              <i data-lucide="download-cloud"></i>
+              <span>Export Video File (.WebM / MP4)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="video-studio-grid">
+          
+          <!-- LEFT: 9:16 Phone Mockup Canvas -->
+          <div class="phone-mockup-wrapper">
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              
+              <div class="phone-screen">
+                <!-- Main HTML5 Canvas for Video/Subtitles/Visuals -->
+                <canvas id="video-canvas" width="540" height="960"></canvas>
+                
+                <!-- Social Media Overlay UI Mockup -->
+                <div class="reels-ui-overlay">
+                  <div class="reels-right-actions">
+                    <div class="action-item"><i data-lucide="heart"></i><span>142K</span></div>
+                    <div class="action-item"><i data-lucide="message-circle"></i><span>1.8K</span></div>
+                    <div class="action-item"><i data-lucide="send"></i><span>Share</span></div>
+                    <div class="action-item"><i data-lucide="disc" class="spin-disc"></i></div>
+                  </div>
+                  
+                  <div class="reels-bottom-info">
+                    <div class="creator-tag">
+                      <div class="mini-avatar">A</div>
+                      <span>@ananya_explores_india</span>
+                      <button class="btn-mini-follow">Follow</button>
+                    </div>
+                    <p class="reels-caption" id="reels-caption-preview">Varanasi morning chai hits different when you make local friends! ☕✨ #IndiaTravel #DesiVibes</p>
+                  </div>
+                </div>
+
+                <!-- Video Controls Overlay -->
+                <div class="canvas-controls-overlay">
+                  <button class="play-pause-circle" id="btn-play-video">
+                    <i data-lucide="play" id="play-icon"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Phone Bottom Home Bar -->
+              <div class="phone-home-bar"></div>
+            </div>
+
+            <div class="scrubber-container">
+              <div class="time-readout">
+                <span id="current-time-text">00:00</span> / <span id="total-time-text">00:30</span>
+              </div>
+              <input type="range" id="video-scrubber" min="0" max="30" step="0.1" value="0">
+            </div>
+          </div>
+
+          <!-- RIGHT: Controls & Scene Timeline Inspector -->
+          <div class="render-inspector-panel">
+            <div class="inspector-card">
+              <h3><i data-lucide="settings-2"></i> Voice & Captions Settings</h3>
+              <div class="control-row">
+                <label>TTS Voice Pitch & Speed:</label>
+                <div class="slider-group">
+                  <span>Speed:</span>
+                  <input type="range" id="tts-rate" min="0.8" max="1.3" step="0.05" value="1.05">
+                  <span id="rate-val">1.05x</span>
+                </div>
+              </div>
+              <div class="control-row">
+                <label>Caption Style:</label>
+                <div class="radio-group">
+                  <label><input type="radio" name="caption-style" value="hormozi" checked> Hormozi Yellow Pop</label>
+                  <label><input type="radio" name="caption-style" value="neon"> Neon Emerald</label>
+                  <label><input type="radio" name="caption-style" value="clean"> Clean White</label>
+                </div>
+              </div>
+              <div class="control-row">
+                <label>Background Soundtrack:</label>
+                <select id="bgm-select" class="custom-select full-width">
+                  <option value="desi-phonk">🔥 Desi Phonk Beat (High Energy)</option>
+                  <option value="sitar-chill">🌸 Sitar & Tabla Chill Lo-Fi</option>
+                  <option value="mystery-suspense">🔮 Dark Mystery Kahani Ambient</option>
+                  <option value="bollywood-hype">🎉 Bollywood Party Hype</option>
+                  <option value="none">🔇 Voiceover Only (No BGM)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="inspector-card">
+              <h3><i data-lucide="layers"></i> Scene Audio-Visual Sync</h3>
+              <div class="scene-sync-list" id="scene-sync-list">
+                <!-- Dynamically populated via app.js -->
+              </div>
+            </div>
+
+            <div class="inspector-card export-card">
+              <h3><i data-lucide="film"></i> Ready for Upload</h3>
+              <p>Generated short video is 1080x1920 portrait standard for YouTube Shorts, Instagram Reels, Josh, and Moj.</p>
+              <button class="btn-success btn-large" id="btn-export-direct">
+                <i data-lucide="download"></i>
+                <span>Download Ready Video (.WebM / MP4)</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 5: VIRAL METADATA PACK -->
+      <section id="tab-metadata-pack" class="tab-content">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Viral Social Media Metadata Pack</h1>
+            <p class="section-desc">Optimized titles, high-CTR thumbnails ideas, captions & tags for maximum reach on Indian algorithms.</p>
+          </div>
+        </div>
+
+        <div class="metadata-grid">
+          
+          <div class="metadata-card">
+            <div class="meta-card-header">
+              <i data-lucide="type"></i>
+              <span>High-CTR Clickbait Titles (YouTube Shorts / Reels)</span>
+            </div>
+            <div class="titles-list" id="titles-list">
+              <!-- Dynamically populated via app.js -->
+            </div>
+          </div>
+
+          <div class="metadata-card">
+            <div class="meta-card-header">
+              <i data-lucide="align-left"></i>
+              <span>Instagram Reels & Shorts Caption</span>
+            </div>
+            <textarea id="meta-caption-text" class="meta-textarea" rows="6"></textarea>
+            <button class="btn-secondary" id="btn-copy-caption">
+              <i data-lucide="copy"></i> Copy Caption
+            </button>
+          </div>
+
+          <div class="metadata-card">
+            <div class="meta-card-header">
+              <i data-lucide="hash"></i>
+              <span>Indian Travel Viral Hashtags</span>
+            </div>
+            <div class="hashtags-box" id="hashtags-box">
+              <!-- Dynamically populated via app.js -->
+            </div>
+            <button class="btn-secondary" id="btn-copy-tags">
+              <i data-lucide="copy"></i> Copy Hashtags
+            </button>
+          </div>
+
+          <div class="metadata-card">
+            <div class="meta-card-header">
+              <i data-lucide="clock"></i>
+              <span>Best Posting Hours in India (IST)</span>
+            </div>
+            <div class="posting-schedule">
+              <div class="schedule-pill"><strong>Prime Evening:</strong> 6:30 PM - 9:15 PM IST</div>
+              <div class="schedule-pill"><strong>Lunch Rush:</strong> 1:00 PM - 2:30 PM IST</div>
+              <div class="schedule-pill"><strong>Weekend Peak:</strong> Sunday 11:00 AM IST</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Modal: Google Flow API Settings -->
+    <div class="modal-overlay" id="api-modal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3><i data-lucide="key"></i> Google Flow & Gemini API Configuration</h3>
+          <button class="close-btn" id="btn-close-modal"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body">
+          <p>Optionally connect your Google AI Studio / Gemini API Key for dynamic live AI updates. If empty, DesiFlow AI uses smart local engines & Google Flow prompt packager.</p>
+          
+          <div class="input-field">
+            <label>Google Gemini API Key:</label>
+            <input type="password" id="api-key-gemini" placeholder="AIzaSy..." />
+          </div>
+
+          <div class="input-field">
+            <label>Google Flow Veo Studio Endpoint (Optional):</label>
+            <input type="text" id="api-key-flow" placeholder="https://us-central1-aiplatform.googleapis.com/v1/projects/..." />
+          </div>
+
+          <div class="info-note">
+            <i data-lucide="shield-check"></i> Keys are stored securely in your browser's local storage only.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-primary" id="btn-save-api-keys">Save Configuration</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
